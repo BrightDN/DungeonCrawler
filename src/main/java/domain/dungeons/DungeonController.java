@@ -1,6 +1,7 @@
 package domain.dungeons;
 
 import dto.DungeonDTO;
+import utils.Difficulty;
 
 public class DungeonController {
     private final DungeonRepository dungeonRepo;
@@ -32,5 +33,9 @@ public class DungeonController {
 
     public int getCurrentDungeonSize() {
         return this.currentDungeon.getDungeonSize();
+    }
+
+    public void initializeDungeons(Difficulty difficulty) {
+        createDungeon("Haunted graveyard", 0, 2, 0);
     }
 }

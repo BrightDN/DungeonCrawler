@@ -19,7 +19,7 @@ public class DungeonCrawlerApplication {
 
     private void showStartMenu() {
         while (true) {
-            System.out.println("Welcome to Dungeon Crawler");
+            System.out.printf("=== Welcome to Dungeon Crawler ===%n%n");
             String chosenOption = chooseOption("Type in your choice", "start", "change difficulty", "exit");
             processChosenStartOption(chosenOption);
         }
@@ -40,7 +40,7 @@ public class DungeonCrawlerApplication {
     }
 
     private void showDifficultyMenu() {
-        System.out.printf("The current difficulty is: %s%n%n", gc.getDifficulty().name());
+        System.out.printf("%n=== The current difficulty is: %s ===%n%n", gc.getDifficulty().name());
         Difficulty[] allDifficulties = gc.getAllDifficulty();
         String[] difficulties = new String[allDifficulties.length];
         for (int i = 0; i < difficulties.length; i++) {
@@ -48,6 +48,7 @@ public class DungeonCrawlerApplication {
         }
         String choice = chooseOption("Type the difficulty you wish to select", difficulties);
         gc.setDifficulty(Difficulty.valueOf(choice.toUpperCase()));
+        System.out.printf("=== You've successfully set the difficulty to %s ===%n", choice.toLowerCase());
     }
 
     private void exitApplication() {
@@ -63,15 +64,15 @@ public class DungeonCrawlerApplication {
         String choice;
         do {
             if (preText != null && !preText.isBlank()) {
-                System.out.println(preText);
+                System.out.printf("%n>> %s <<%n", preText);
             }
             for (String option : options) {
                 System.out.println(option);
             }
-            System.out.print("Your choice: ");
+            System.out.print("Your choice > ");
             choice = in.nextLine();
             if (choice == null || choice.isBlank()) {
-                System.out.println("Cannot process an empty option, please try again.");
+                System.out.printf("%n ! Cannot process an empty option, please try again. !%n");
                 continue;
             }
 
@@ -83,7 +84,7 @@ public class DungeonCrawlerApplication {
                 }
             }
 
-            if (!validChoice) System.out.println("Invalid or unknown choice, please try again");
+            if (!validChoice) System.out.printf("%n! Invalid or unknown choice, please try again !%n");
         } while (!validChoice);
 
         return choice;

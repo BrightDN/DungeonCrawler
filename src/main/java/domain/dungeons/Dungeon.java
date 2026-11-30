@@ -87,12 +87,9 @@ public class Dungeon {
      *
      */
     private int setHorizontalExitDistance(int totalDistance) {
-        int leftBound = Math.max(0, totalDistance - dungeonSize);
         int rightBound = Math.min(dungeonSize, totalDistance);
-        if (leftBound == rightBound - 1) {
-            return leftBound;
-        }
-        return seed.nextInt(leftBound, rightBound);
+
+        return seed.nextInt(0, rightBound);
     }
 
     /**

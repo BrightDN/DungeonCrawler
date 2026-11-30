@@ -7,11 +7,8 @@ import utils.Direction;
 
 public class GameController {
     private Difficulty difficulty = Difficulty.MEDIUM;
-    private boolean gameRunning;
     private final DungeonController dc;
     private final EntityController ec;
-    // TODO : Add remaining controllers to the GameController
-    //  -> CUI | GUI will only communicate with the GameController
 
     public GameController() {
         this.dc = new DungeonController();
@@ -23,7 +20,7 @@ public class GameController {
     }
 
     public void createPlayer(String name) {
-        ec.createPlayer(Difficulty.MEDIUM, name);
+        ec.createPlayer(difficulty, name);
     }
 
 //    public void createEnemy(String name, Double expYield, int health) {
@@ -31,11 +28,7 @@ public class GameController {
 //    }
 
     public void startGame() {
-        gameRunning = true;
-    }
-
-    public boolean isGameRunning() {
-        return gameRunning;
+        dc.initializeDungeons(difficulty);
     }
 
     public Difficulty getDifficulty() {
