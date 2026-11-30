@@ -14,9 +14,9 @@ abstract class Entity {
 
     public Entity(int health, int armor, int strength, String name, double statMultiplier) {
         setHealth(health, statMultiplier);
-        setArmor(armor);
+        setArmor(armor, statMultiplier);
 
-        setStrength(strength);
+        setStrength(strength, statMultiplier);
 
         setName(name);
     }
