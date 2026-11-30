@@ -75,12 +75,15 @@ abstract class Entity {
         this.maxHealth = (int) (health * multiplier);
     }
 
-    private void setArmor(int armor) {
-        if (armor < 0) this.armor = DEFAULT_ARMOR;
-        this.armor = armor;
+    private void setArmor(int armor, double multiplier) {
+        if (armor <= 0) {
+            this.armor = DEFAULT_ARMOR;
+            return;
+        }
+        this.armor = (int) (armor * multiplier);
     }
 
-    private void setStrength(int strength) {
+    private void setStrength(int strength, double multiplier) {
         if (strength <= 0) {
             this.strength = DEFAULT_STRENGTH;
             return;
