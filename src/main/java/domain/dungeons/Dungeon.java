@@ -1,5 +1,7 @@
 package domain.dungeons;
 
+import utils.Direction;
+
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,10 +71,21 @@ public class Dungeon {
         } while (!rooms[currentX][currentY].hasDungeonExit());
     }
 
+    /**
+     * Determines the total distance based on the dungeon size and the chosen/random seed
+     *
+     * @return The total distance from start tile to exit tile
+     */
     private int decideExitDistanceFromEntrance() {
         return seed.nextInt(MINIMUM_EXIT_DISTANCE_FROM_START, Math.powExact(dungeonSize, 2) + 1);
     }
 
+    /**
+     * Sets the horizontal position of the tile containing the dungeon exit
+     *
+     * @param totalDistance The total distance from position [0][0] to the exit
+     *
+     */
     private int setHorizontalExitDistance(int totalDistance) {
         int leftBound = Math.max(0, totalDistance - dungeonSize);
         int rightBound = Math.min(dungeonSize, totalDistance);
@@ -82,10 +95,22 @@ public class Dungeon {
         return seed.nextInt(leftBound, rightBound);
     }
 
+    /**
+     * Sets the vertical position for the exit tile based on the total distance and the horizontal exit position
+     *
+     * @param totalDistance The total distance from position [0][0] to the exit
+     * @param hExitPos      The horizontal exit position of the exit to determine the vertical exit position
+     *
+     *
+     */
     private int setVerticalExitDistance(int totalDistance, int hExitPos) {
         return Math.max(0, totalDistance - hExitPos - 1);
     }
 
+    /**
+     * Creates the initial layout of the dungeons based on the static {@code seed}
+     *
+     */
     private void createInitialDungeonLayout(int hExitPos, int vExitPos) {
         rooms = new Room[dungeonSize][dungeonSize];
         for (int row = 0; row < rooms.length; row++) {

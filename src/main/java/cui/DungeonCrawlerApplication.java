@@ -1,6 +1,7 @@
 package cui;
 
 import domain.GameController;
+import utils.Difficulty;
 
 import java.util.Scanner;
 
@@ -39,7 +40,14 @@ public class DungeonCrawlerApplication {
     }
 
     private void showDifficultyMenu() {
-        System.out.printf("The current difficulty is: %s%n", gc.getDifficulty());
+        System.out.printf("The current difficulty is: %s%n%n", gc.getDifficulty().name());
+        Difficulty[] allDifficulties = gc.getAllDifficulty();
+        String[] difficulties = new String[allDifficulties.length];
+        for (int i = 0; i < difficulties.length; i++) {
+            difficulties[i] = allDifficulties[i].name();
+        }
+        String choice = chooseOption("Type the difficulty you wish to select", difficulties);
+        gc.setDifficulty(Difficulty.valueOf(choice.toUpperCase()));
     }
 
     private void exitApplication() {

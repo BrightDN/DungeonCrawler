@@ -1,21 +1,21 @@
 package domain;
 
-import domain.dungeons.Direction;
 import domain.dungeons.DungeonController;
 import domain.entities.EntityController;
+import utils.Difficulty;
+import utils.Direction;
 
 public class GameController {
+    private Difficulty difficulty = Difficulty.MEDIUM;
     private boolean gameRunning;
     private final DungeonController dc;
     private final EntityController ec;
-    private final DifficultySettings ds;
     // TODO : Add remaining controllers to the GameController
     //  -> CUI | GUI will only communicate with the GameController
 
     public GameController() {
         this.dc = new DungeonController();
         this.ec = new EntityController();
-        this.ds = new DifficultySettings();
     }
 
     public void movePlayer(Direction direction) {
@@ -23,12 +23,12 @@ public class GameController {
     }
 
     public void createPlayer(String name) {
-        ec.createPlayer(Difficulty.MEDIUM, name, ds.getPlayerInitialHealth());
+        ec.createPlayer(Difficulty.MEDIUM, name);
     }
 
-    public void createEnemy(String name, Double expYield, int health) {
-        ec.createEnemy(Difficulty.MEDIUM, name, expYield, health);
-    }
+//    public void createEnemy(String name, Double expYield, int health) {
+//        ec.createEnemy(Difficulty.MEDIUM, name, expYield, health);
+//    }
 
     public void startGame() {
         gameRunning = true;
@@ -38,11 +38,15 @@ public class GameController {
         return gameRunning;
     }
 
-    public String getDifficulty() {
-        return ds.getDifficulty();
+    public Difficulty getDifficulty() {
+        return difficulty;
     }
 
-    public void setDifficulty(String difficulty) {
-        ds.setDifficulty(difficulty);
+    public Difficulty[] getAllDifficulty() {
+        return Difficulty.getAllDifficulties();
+    }
+
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
     }
 }

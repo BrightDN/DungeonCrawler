@@ -1,26 +1,26 @@
 package domain.entities;
 
-import domain.Difficulty;
-import domain.dungeons.Direction;
 import dto.PlayerDTO;
+import utils.Difficulty;
+import utils.Direction;
 
 public class EntityController {
     private Player player;
-    private EnemyRepository enemyRepository;
+    private final EnemyRepository enemyRepository;
 
     public EntityController() {
         this.enemyRepository = new EnemyRepository();
     }
 
-    public void createPlayer(Difficulty difficulty, String name, int health) {
+    public void createPlayer(Difficulty difficulty, String name) {
         if (player != null) throw new IllegalArgumentException("A player already exists");
-        this.player = new Player(difficulty, name, health);
+        this.player = new Player(name, difficulty.getPlayerStatMultiplier());
     }
 
-    public void createEnemy(Difficulty difficulty, String name, Double expYield, int health) {
-        Enemy newEnemy = new Enemy(difficulty, name, expYield, health);
-        enemyRepository.createEnemy(newEnemy);
-    }
+//    public void createEnemy(Difficulty difficulty, String name, Double expYield, int health) {
+//        Enemy newEnemy = new Enemy(difficulty, name, expYield, health);
+//        enemyRepository.createEnemy(newEnemy);
+//    }
 
     public void movePlayer(Direction direction, int dungeonSize) {
         player.move(direction, dungeonSize);

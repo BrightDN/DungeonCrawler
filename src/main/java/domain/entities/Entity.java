@@ -12,8 +12,8 @@ abstract class Entity {
     private int armor;
     private int strength;
 
-    public Entity(int health, int armor, int strength, String name) {
-        setHealth(health);
+    public Entity(int health, int armor, int strength, String name, double statMultiplier) {
+        setHealth(health, statMultiplier);
         setArmor(armor);
 
         setStrength(strength);
@@ -66,13 +66,13 @@ abstract class Entity {
         return currentHealth > 0;
     }
 
-    private void setHealth(int health) {
+    private void setHealth(int health, double multiplier) {
         if (health <= 0) {
             this.maxHealth = DEFAULT_HEALTH;
             this.currentHealth = DEFAULT_HEALTH;
             return;
         }
-        this.maxHealth = health;
+        this.maxHealth = (int) (health * multiplier);
     }
 
     private void setArmor(int armor) {

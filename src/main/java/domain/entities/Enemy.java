@@ -1,12 +1,10 @@
 package domain.entities;
 
-import domain.Difficulty;
-
-public class Enemy extends Entity {
+abstract class Enemy extends Entity {
     private double expYield;
 
-    public Enemy(Difficulty difficulty, String name, double expYield, int health) {
-        super(health, difficulty.armor, difficulty.damage, name);
+    public Enemy(String name, double expYield, int health, int armor, int damage, double statMultiplier) {
+        super(health, armor, damage, name, statMultiplier);
         setExpYield(expYield);
     }
 

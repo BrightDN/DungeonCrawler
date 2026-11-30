@@ -1,8 +1,7 @@
 package domain.entities;
 
-import domain.Difficulty;
-import domain.dungeons.Direction;
 import domain.dungeons.Room;
+import utils.Direction;
 
 public class Player extends Entity {
     public final double DEFAULT_EXP_LEVEL_THRESHOLD = 100;
@@ -18,9 +17,12 @@ public class Player extends Entity {
     private int yPos;
 
 
-    public Player(Difficulty difficulty, String name, int health) {
-        super(health, difficulty.armor, difficulty.damage, name);
-        setExpMultiplier(difficulty.expMultiplier);
+    public Player(String name, double statMultiplier) {
+        final int DEFAULT_HEALTH = 100;
+        final int DEFAULT_ARMOR = 10;
+        final int DEFAULT_DAMAGE = 15;
+        super(DEFAULT_HEALTH, DEFAULT_ARMOR, DEFAULT_DAMAGE, name, statMultiplier);
+        setExpMultiplier(statMultiplier);
     }
 
     public void gainEXP(float baseAmount) {
