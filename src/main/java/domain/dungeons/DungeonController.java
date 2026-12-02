@@ -37,4 +37,8 @@ public class DungeonController {
     public void initializeDungeons(Difficulty difficulty) {
         createDungeon("Haunted graveyard", 0, 2, 0);
     }
+
+    public int getUnconqueredDungeonsCount() {
+        return dungeonRepo.getUnconqueredCount();
+    }
 }

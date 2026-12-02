@@ -35,11 +35,25 @@ public class DungeonCrawlerApplication {
     }
 
     private void startGame() {
-        gc.startGame();
+        clearConsole();
+        // Message in case it takes longer than expected,
+        // could happen when expanding the size or with slower devices
+        System.out.println("Initializing game... Please wait");
+        gc.initializeGame();
+
+        clearConsole();
+
         gc.createPlayer(askName());
+
+        while (gc.getUnconqueredDungeonsCount() != 0) {
+
+        }
+
+        System.exit(0);
     }
 
     private void showDifficultyMenu() {
+        clearConsole();
         System.out.printf("%n=== The current difficulty is: %s ===%n%n", gc.getDifficulty().name());
         Difficulty[] allDifficulties = gc.getAllDifficulty();
         String[] difficulties = new String[allDifficulties.length];
@@ -91,6 +105,7 @@ public class DungeonCrawlerApplication {
     }
 
     private String askName() {
+        clearConsole();
         String name;
         while (true) {
             System.out.print("What's your name? > ");
@@ -99,5 +114,11 @@ public class DungeonCrawlerApplication {
             System.out.println("! Invalid name, please try again !");
         }
         return name;
+    }
+
+    private void clearConsole() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
     }
 }

@@ -10,6 +10,12 @@ public class GameController {
     private final DungeonController dc;
     private final EntityController ec;
 
+    private boolean isGameRunning;
+
+    public boolean isGameRunning() {
+        return isGameRunning;
+    }
+
     public GameController() {
         this.dc = new DungeonController();
         this.ec = new EntityController();
@@ -27,7 +33,7 @@ public class GameController {
 //        ec.createEnemy(Difficulty.MEDIUM, name, expYield, health);
 //    }
 
-    public void startGame() {
+    public void initializeGame() {
         dc.initializeDungeons(difficulty);
     }
 
@@ -41,5 +47,9 @@ public class GameController {
 
     public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
+    }
+
+    public int getUnconqueredDungeonsCount() {
+        return dc.getUnconqueredDungeonsCount();
     }
 }

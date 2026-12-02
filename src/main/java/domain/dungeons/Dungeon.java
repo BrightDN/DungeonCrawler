@@ -16,6 +16,7 @@ public class Dungeon {
     private int dungeonSize;
 
     private String dungeonName;
+    private boolean isCompleted;
 
     public Dungeon(String dungeonName, int dungeonSizeLowerOffset, int dungeonSizeUpperOffset, long customSeed) {
         setDungeonName(dungeonName);
@@ -166,5 +167,9 @@ public class Dungeon {
 
     public Room getRoom(int horizontalPosition, int verticalPosition) {
         return rooms[horizontalPosition][verticalPosition];
+    }
+
+    public boolean isCompleted() {
+        return isCompleted;
     }
 }
