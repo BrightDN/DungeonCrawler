@@ -33,7 +33,6 @@ public class Dungeon {
         createInitialDungeonLayout(horizontalExitPosition, verticalExitPosition);
         ensurePathToExit(horizontalExitPosition, verticalExitPosition);
         openPathways();
-        resetVisits();
     }
 
     private void ensurePathToExit(int xExitPos, int yExitPos) {
@@ -145,14 +144,6 @@ public class Dungeon {
                 if (col != rooms[row].length - 1 && rooms[row][col].hasRightExit()) {
                     if (!rooms[row][col + 1].hasLeftExit()) rooms[row][col + 1].toggleLeftExit();
                 }
-            }
-        }
-    }
-
-    private void resetVisits() {
-        for (Room[] row : rooms) {
-            for (Room room : row) {
-                room.setVisited(false);
             }
         }
     }

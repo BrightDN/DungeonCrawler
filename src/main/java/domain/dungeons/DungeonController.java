@@ -18,7 +18,6 @@ public class DungeonController {
 
     public void enterDungeon(String name) {
         this.currentDungeon = dungeonRepo.getDungeon(name);
-        currentDungeon.getRoom(0, 0).setVisited(true);
     }
 
     public boolean hasRoomLoot(int hPos, int vPos) {

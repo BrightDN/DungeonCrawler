@@ -7,7 +7,6 @@ public class Room {
     private boolean hasBottomExit;
     private boolean hasLeftExit;
     private boolean hasRightExit;
-    private boolean isVisited;
 
     private boolean hasDungeonExit;
     private boolean hasLoot;
@@ -64,10 +63,6 @@ public class Room {
         this.hasLoot = seed.nextBoolean();
     }
 
-    public void setVisited(boolean visited) {
-        this.isVisited = visited;
-    }
-
     public void setHasDungeonExit() {
         this.hasDungeonExit = true;
     }
@@ -118,9 +113,5 @@ public class Room {
 
     public boolean hasLoot() {
         return hasLoot;
-    }
-
-    public boolean isVisited() {
-        return isVisited;
     }
 }
