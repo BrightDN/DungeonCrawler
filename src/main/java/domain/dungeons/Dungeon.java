@@ -46,24 +46,32 @@ public class Dungeon {
             Direction direction = directions[seed.nextInt(0, 4)];
             switch (direction) {
                 case Direction.NORTH: {
-                    if (currentY == 0 || current.hasTopExit()) continue;
-                    current.toggleTopExit();
+                    if (currentY == 0) break;
                     currentY--;
+                    if (current.hasTopExit()) break;
+                    current.toggleTopExit();
+                    break;
                 }
                 case Direction.EAST: {
-                    if (currentX == dungeonSize - 1 || current.hasRightExit()) continue;
-                    current.toggleRightExit();
+                    if (currentX == dungeonSize - 1) break;
                     currentX++;
+                    if (current.hasRightExit()) break;
+                    current.toggleRightExit();
+                    break;
                 }
                 case Direction.SOUTH: {
-                    if (currentY == dungeonSize - 1 || current.hasBottomExit()) continue;
-                    current.toggleBottomExit();
+                    if (currentY == dungeonSize - 1) break;
                     currentY++;
+                    if (current.hasBottomExit()) break;
+                    current.toggleBottomExit();
+                    break;
                 }
                 case Direction.WEST: {
-                    if (currentX == 0 || current.hasLeftExit()) continue;
-                    current.toggleLeftExit();
+                    if (currentX == 0) break;
                     currentX--;
+                    if (current.hasLeftExit()) break;
+                    current.toggleLeftExit();
+                    break;
                 }
             }
         } while (!rooms[currentX][currentY].hasDungeonExit());

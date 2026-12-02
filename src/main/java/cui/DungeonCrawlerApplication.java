@@ -6,7 +6,7 @@ import utils.Difficulty;
 import java.util.Scanner;
 
 public class DungeonCrawlerApplication {
-    private GameController gc;
+    private final GameController gc;
     private final Scanner in = new Scanner(System.in);
 
     public DungeonCrawlerApplication(GameController gc) {
