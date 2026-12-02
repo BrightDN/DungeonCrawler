@@ -3,8 +3,6 @@ package domain.dungeons;
 import utils.Direction;
 
 import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Dungeon {
     public static final String DEFAULT_DUNGEON_NAME = "Unknown dungeon";
@@ -36,13 +34,11 @@ public class Dungeon {
 
     private void ensurePathToExit() {
         Direction[] directions = Direction.values();
-        List<Room> pathway = new ArrayList<>();
         int currentX = 0;
         int currentY = 0;
-        pathway.add(rooms[0][0]);
 
         do {
-            Room current = pathway.getLast();
+            Room current = rooms[currentX][currentY];
             Direction direction = directions[seed.nextInt(0, 4)];
             switch (direction) {
                 case Direction.NORTH: {
@@ -114,7 +110,7 @@ public class Dungeon {
                     if (!rooms[row][col - 1].hasBottomExit()) rooms[row][col - 1].toggleRightExit();
                 }
                 if (row != rooms.length - 1 && rooms[row][col].hasBottomExit()) {
-                    if (!rooms[row + 1][col].hasTopExit()) rooms[row - 1][col].toggleTopExit();
+                    if (!rooms[row + 1][col].hasTopExit()) rooms[row + 1][col].toggleTopExit();
                 }
                 if (col != rooms[row].length - 1 && rooms[row][col].hasRightExit()) {
                     if (!rooms[row][col + 1].hasLeftExit()) rooms[row][col + 1].toggleLeftExit();
