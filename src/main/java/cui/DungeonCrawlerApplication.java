@@ -96,7 +96,7 @@ public class DungeonCrawlerApplication {
             System.out.print("What's your name? > ");
             name = in.nextLine();
             if (name != null && !name.isBlank()) break;
-            System.out.println("The given name is invalid, try again.");
+            System.out.println("! Invalid name, please try again !");
         }
         return name;
     }

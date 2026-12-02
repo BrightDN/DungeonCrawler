@@ -11,7 +11,7 @@ public class Dungeon {
     public static final int MINIMUM_DUNGEON_SIZE = 5;
     public static final int MAXIMUM_DUNGEON_SIZE = 30;
     public static final int DEFAULT_DUNGEON_SIZE = 10;
-    public static final int MINIMUM_EXIT_DISTANCE_FROM_START = 6;
+    public static final int MINIMUM_EXIT_DISTANCE_FROM_START = 2;
     private static final SecureRandom seed = new SecureRandom();
 
     private Room[][] rooms;
@@ -27,15 +27,14 @@ public class Dungeon {
     }
 
     private void generateDungeon() {
-        int exitDistance = decideExitDistanceFromEntrance();
-        int horizontalExitPosition = setHorizontalExitDistance(exitDistance);
-        int verticalExitPosition = setVerticalExitDistance(exitDistance, horizontalExitPosition);
+        int horizontalExitPosition = setExitDistance();
+        int verticalExitPosition = setExitDistance();
         createInitialDungeonLayout(horizontalExitPosition, verticalExitPosition);
-        ensurePathToExit(horizontalExitPosition, verticalExitPosition);
+        ensurePathToExit();
         openPathways();
     }
 
-    private void ensurePathToExit(int xExitPos, int yExitPos) {
+    private void ensurePathToExit() {
         Direction[] directions = Direction.values();
         List<Room> pathway = new ArrayList<>();
         int currentX = 0;
@@ -70,40 +69,8 @@ public class Dungeon {
         } while (!rooms[currentX][currentY].hasDungeonExit());
     }
 
-    /**
-     * Determines the total distance based on the dungeon size and the chosen/random seed
-     *
-     * @return The total distance from start tile to exit tile
-     */
-    private int decideExitDistanceFromEntrance() {
-        return seed.nextInt(MINIMUM_EXIT_DISTANCE_FROM_START, 2 * dungeonSize);
-    }
-
-    /**
-     * Sets the horizontal position of the tile containing the dungeon exit
-     *
-     * @param totalDistance The total distance from position [0][0] to the exit
-     *
-     */
-    private int setHorizontalExitDistance(int totalDistance) {
-        int minimumRequirement = totalDistance - dungeonSize;
-
-        int leftBound = Math.clamp(minimumRequirement, 0, dungeonSize);
-        int rightBound = Math.min(dungeonSize, totalDistance);
-
-        return seed.nextInt(leftBound, rightBound);
-    }
-
-    /**
-     * Sets the vertical position for the exit tile based on the total distance and the horizontal exit position
-     *
-     * @param totalDistance The total distance from position [0][0] to the exit
-     * @param hExitPos      The horizontal exit position of the exit to determine the vertical exit position
-     *
-     *
-     */
-    private int setVerticalExitDistance(int totalDistance, int hExitPos) {
-        return Math.max(0, totalDistance - hExitPos - 1);
+    private int setExitDistance() {
+        return seed.nextInt(MINIMUM_EXIT_DISTANCE_FROM_START, dungeonSize);
     }
 
     /**
