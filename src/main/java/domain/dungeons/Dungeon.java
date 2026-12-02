@@ -77,7 +77,7 @@ public class Dungeon {
      * @return The total distance from start tile to exit tile
      */
     private int decideExitDistanceFromEntrance() {
-        return seed.nextInt(MINIMUM_EXIT_DISTANCE_FROM_START, Math.powExact(dungeonSize, 2) + 1);
+        return seed.nextInt(MINIMUM_EXIT_DISTANCE_FROM_START, 2 * dungeonSize);
     }
 
     /**
@@ -87,9 +87,12 @@ public class Dungeon {
      *
      */
     private int setHorizontalExitDistance(int totalDistance) {
+        int minimumRequirement = totalDistance - dungeonSize;
+
+        int leftBound = Math.clamp(minimumRequirement, 0, dungeonSize);
         int rightBound = Math.min(dungeonSize, totalDistance);
 
-        return seed.nextInt(0, rightBound);
+        return seed.nextInt(leftBound, rightBound);
     }
 
     /**
