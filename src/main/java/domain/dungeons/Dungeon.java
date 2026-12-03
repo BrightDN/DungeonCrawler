@@ -18,9 +18,8 @@ public class Dungeon {
     private String dungeonName;
     private boolean isCompleted;
 
-    public Dungeon(String dungeonName, int dungeonSizeLowerOffset, int dungeonSizeUpperOffset, long customSeed) {
+    public Dungeon(String dungeonName, int dungeonSizeLowerOffset, int dungeonSizeUpperOffset) {
         setDungeonName(dungeonName);
-        setSeed(customSeed);
         setDungeonSize(dungeonSizeLowerOffset, dungeonSizeUpperOffset);
         generateDungeon();
     }

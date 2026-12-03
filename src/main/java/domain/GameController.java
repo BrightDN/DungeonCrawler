@@ -2,6 +2,7 @@ package domain;
 
 import domain.dungeons.DungeonController;
 import domain.entities.EntityController;
+import dto.DungeonDTO;
 import utils.Difficulty;
 import utils.Direction;
 
@@ -51,5 +52,9 @@ public class GameController {
 
     public int getUnconqueredDungeonsCount() {
         return dc.getUnconqueredDungeonsCount();
+    }
+
+    public DungeonDTO getUnconqueredDungeon() {
+        return null;
     }
 }

@@ -1,6 +1,7 @@
 package cui;
 
 import domain.GameController;
+import dto.DungeonDTO;
 import utils.Difficulty;
 
 import java.util.Scanner;
@@ -44,12 +45,16 @@ public class DungeonCrawlerApplication {
         clearConsole();
 
         gc.createPlayer(askName());
-
-        while (gc.getUnconqueredDungeonsCount() != 0) {
-
-        }
+        runGame();
 
         System.exit(0);
+    }
+
+    private void runGame() {
+        while (gc.getUnconqueredDungeonsCount() != 0) {
+            DungeonDTO dungeon = gc.getUnconqueredDungeon();
+            System.out.printf("");
+        }
     }
 
     private void showDifficultyMenu() {

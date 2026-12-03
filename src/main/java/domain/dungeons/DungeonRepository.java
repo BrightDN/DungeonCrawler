@@ -1,14 +1,17 @@
 package domain.dungeons;
 
-import java.util.ArrayList;
+import persistence.DungeonMapper;
+
 import java.util.List;
 import java.util.Objects;
 
 public class DungeonRepository {
+    private final DungeonMapper mapper;
     private final List<Dungeon> dungeons;
 
     DungeonRepository() {
-        dungeons = new ArrayList<>();
+        mapper = new DungeonMapper();
+        dungeons = mapper.getDungeons();
     }
 
     public void add(Dungeon dungeon) {
@@ -34,5 +37,9 @@ public class DungeonRepository {
             if (dungeon.isCompleted()) total++;
         }
         return total;
+    }
+
+    public List<Dungeon> getDungeons() {
+        return dungeons;
     }
 }

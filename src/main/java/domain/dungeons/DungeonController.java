@@ -11,8 +11,8 @@ public class DungeonController {
         dungeonRepo = new DungeonRepository();
     }
 
-    public void createDungeon(String name, int floorSizeOffset, int roofSizeOffset, long seed) {
-        Dungeon dungeon = new Dungeon(name, floorSizeOffset, roofSizeOffset, seed);
+    public void createDungeon(String name, int floorSizeOffset, int roofSizeOffset) {
+        Dungeon dungeon = new Dungeon(name, floorSizeOffset, roofSizeOffset);
         dungeonRepo.add(dungeon);
     }
 
@@ -35,7 +35,7 @@ public class DungeonController {
     }
 
     public void initializeDungeons(Difficulty difficulty) {
-        createDungeon("Haunted graveyard", 0, 2, 0);
+
     }
 
     public int getUnconqueredDungeonsCount() {
