@@ -1,5 +1,6 @@
 package domain;
 
+import domain.dungeons.Dungeon;
 import domain.dungeons.DungeonController;
 import domain.entities.EntityController;
 import dto.DungeonDTO;
@@ -55,6 +56,14 @@ public class GameController {
     }
 
     public DungeonDTO getUnconqueredDungeon() {
-        return null;
+        Dungeon dungeon = dc.getUnconqueredDungeon();
+        return new DungeonDTO(
+                dungeon.getDungeonName(),
+                dungeon.getDungeonSize()
+        );
+    }
+
+    public boolean isPlayerAlive() {
+        return ec.isPlayerAlive();
     }
 }

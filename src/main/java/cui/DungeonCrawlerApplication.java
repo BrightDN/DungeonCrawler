@@ -51,10 +51,17 @@ public class DungeonCrawlerApplication {
     }
 
     private void runGame() {
-        while (gc.getUnconqueredDungeonsCount() != 0) {
+        boolean hasGameEnded = false;
+        while (hasGameEnded) {
             DungeonDTO dungeon = gc.getUnconqueredDungeon();
-            System.out.printf("");
+            System.out.printf("You have entered the %s, with a size of %dx%d%n",
+                    dungeon.name(),
+                    dungeon.size(),
+                    dungeon.size());
+
+            if (gc.getUnconqueredDungeonsCount() == 0 || gc.isPlayerAlive()) hasGameEnded = true;
         }
+
     }
 
     private void showDifficultyMenu() {

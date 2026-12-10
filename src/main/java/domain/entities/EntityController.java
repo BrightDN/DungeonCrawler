@@ -35,4 +35,8 @@ public class EntityController {
     public Enemy getEnemy(String name) {
         return enemyRepository.getEnemy(name);
     }
+
+    public boolean isPlayerAlive() {
+        return player.isAlive();
+    }
 }

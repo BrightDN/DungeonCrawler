@@ -34,12 +34,19 @@ public class DungeonRepository {
     public int getUnconqueredCount() {
         int total = 0;
         for (Dungeon dungeon : dungeons) {
-            if (dungeon.isCompleted()) total++;
+            if (!dungeon.isCompleted()) total++;
         }
         return total;
     }
 
     public List<Dungeon> getDungeons() {
         return dungeons;
+    }
+
+    public Dungeon getUnconqueredDungeon() {
+        for (Dungeon dungeon : dungeons) {
+            if (!dungeon.isCompleted()) return dungeon;
+        }
+        return null;
     }
 }

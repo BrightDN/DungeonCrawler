@@ -1,6 +1,5 @@
 package domain.dungeons;
 
-import dto.DungeonDTO;
 import utils.Difficulty;
 
 public class DungeonController {
@@ -24,10 +23,8 @@ public class DungeonController {
         return this.currentDungeon.getRoom(hPos, vPos).hasLoot();
     }
 
-    public DungeonDTO getCurrentDungeon() {
-        return new DungeonDTO(
-                this.currentDungeon.getDungeonName()
-        );
+    public Dungeon getCurrentDungeon() {
+        return currentDungeon;
     }
 
     public int getCurrentDungeonSize() {
@@ -40,5 +37,9 @@ public class DungeonController {
 
     public int getUnconqueredDungeonsCount() {
         return dungeonRepo.getUnconqueredCount();
+    }
+
+    public Dungeon getUnconqueredDungeon() {
+        return dungeonRepo.getUnconqueredDungeon();
     }
 }
