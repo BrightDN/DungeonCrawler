@@ -15,7 +15,7 @@ public class DungeonRepository {
         mapper = new DungeonMapper();
     }
 
-    private void loadDungeons() {
+    public void loadDungeons() {
         List<DungeonDTO> dtos = mapper.getDungeons();
         for (DungeonDTO dto : dtos) {
             dungeons.add(new Dungeon(dto.name(), 2, 2));

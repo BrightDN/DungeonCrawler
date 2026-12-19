@@ -31,7 +31,7 @@ public class DungeonController {
     }
 
     public void initializeDungeons(Difficulty difficulty) {
-
+        dungeonRepo.loadDungeons();
     }
 
     public int getUnconqueredDungeonsCount() {
