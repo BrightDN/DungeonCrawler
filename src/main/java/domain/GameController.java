@@ -23,12 +23,25 @@ public class GameController {
         this.ec = new EntityController();
     }
 
+    // Player methods
     public void movePlayer(Direction direction) {
         ec.movePlayer(direction, dc.getCurrentDungeonSize());
     }
 
     public void createPlayer(String name) {
         ec.createPlayer(difficulty, name);
+    }
+
+    public boolean isPlayerAlive() {
+        return ec.isPlayerAlive();
+    }
+
+    public int getPlayerXCoordinate() {
+        return ec.getPlayerXCoordinate();
+    }
+
+    public int getPlayerYCoordinate() {
+        return ec.getPlayerYCoordinate();
     }
 
 //    public void createEnemy(String name, Double expYield, int health) {
@@ -51,6 +64,7 @@ public class GameController {
         this.difficulty = difficulty;
     }
 
+    // Dungeon methods
     public int getUnconqueredDungeonsCount() {
         return dc.getUnconqueredDungeonsCount();
     }
@@ -61,9 +75,5 @@ public class GameController {
                 dungeon.getDungeonName(),
                 dungeon.getDungeonSize()
         );
-    }
-
-    public boolean isPlayerAlive() {
-        return ec.isPlayerAlive();
     }
 }

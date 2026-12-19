@@ -39,4 +39,12 @@ public class EntityController {
     public boolean isPlayerAlive() {
         return player.isAlive();
     }
+
+    public int getPlayerXCoordinate() {
+        return player.getXPos();
+    }
+
+    public int getPlayerYCoordinate() {
+        return player.getYPos();
+    }
 }
