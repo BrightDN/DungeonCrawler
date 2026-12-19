@@ -52,17 +52,67 @@ public class DungeonCrawlerApplication {
 
     private void runGame() {
         boolean hasGameEnded = false;
-        while (hasGameEnded) {
+        while (!hasGameEnded) {
             DungeonDTO dungeon = gc.getUnconqueredDungeon();
             System.out.printf("You have entered the %s, with a size of %dx%d%n",
                     dungeon.name(),
                     dungeon.size(),
                     dungeon.size());
 
+            pressAnyKeyToProceed();
+            exploreDungeon(dungeon);
             if (gc.getUnconqueredDungeonsCount() == 0 || gc.isPlayerAlive()) hasGameEnded = true;
+
+        }
+    }
+
+    private void exploreDungeon(DungeonDTO dungeon) {
+
+        while (true) {
+            printCurrentRoom(dungeon);
+
+            // Placeholder for enemysystem, currently always set to true, will be replaced w/ chance based on seed
+            boolean hasEnemyEncounter = true;
+            if (hasEnemyEncounter) {
+                printEncounterState();
+            }
+            printLootState();
+        }
+    }
+
+    private void printCurrentRoom(DungeonDTO dungeon) {
+        System.out.printf("> You are currently in room [%d, %d] of the %s <%n",
+                gc.getPlayerXCoordinate(),
+                gc.getPlayerYCoordinate(),
+                dungeon.name());
+    }
+
+    private void printLootState() {
+        System.out.printf("> There appears to be a chest in this room! <%n");
+        String option = chooseOption("Do you wish to open it? (yes | no)", "yes", "no");
+        if (option.equals("yes")) {
+            // IN NORMAL AND HARD DIFFICULTY IT WILL HAVE A CHANCE TO BE A MIMIC INSTEAD!
+            System.out.println("> You decide to open the chest and inside you find ... <");
+            // Here comes the item drawing, but item system is not yet implemented!
+            String itemname = "placeholder";
+
+            System.out.printf("=== %s has been added to your inventory ===%n", itemname);
+        } else {
+            System.out.println("> You've decided to leave the chest alone... For now <");
         }
 
+        pressAnyKeyToProceed();
     }
+
+    private void printEncounterState() {
+        System.out.printf("> You've encountered a %s%n", "placeholder for enemy");
+        System.out.println("but the battle system isn't yet implemented so you escape scottfree yippie");
+        pressAnyKeyToProceed();
+    }
+
+    // ----------------------------------------------------------
+    // Will clean up later w/ extra classes to organize it a bit more!
+
 
     private void showDifficultyMenu() {
         clearConsole();
@@ -132,5 +182,11 @@ public class DungeonCrawlerApplication {
         for (int i = 0; i < 50; i++) {
             System.out.println();
         }
+    }
+
+    private void pressAnyKeyToProceed() {
+        System.out.print("Press any key to proceed...");
+        in.nextLine();
+        clearConsole();
     }
 }
