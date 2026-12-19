@@ -10,10 +10,9 @@ public class DungeonController {
         dungeonRepo = new DungeonRepository();
     }
 
-    public void createDungeon(String name, int floorSizeOffset, int roofSizeOffset) {
-        Dungeon dungeon = new Dungeon(name, floorSizeOffset, roofSizeOffset);
-        dungeonRepo.add(dungeon);
-    }
+    public void createDungeon(String name, int size) {
+        dungeonRepo.add(name, size);
+    } // THIS WILL ONLY BE USED BY ADMINS, THIS WILL BE IN V3, V1 = CUI, V2 = CUI+GUI, V3 = CUI+GUI+ADMIN
 
     public void enterDungeon(String name) {
         this.currentDungeon = dungeonRepo.getDungeon(name);

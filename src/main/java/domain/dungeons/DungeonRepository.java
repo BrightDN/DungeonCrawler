@@ -1,26 +1,34 @@
 package domain.dungeons;
 
+import dto.DungeonDTO;
 import persistence.DungeonMapper;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 public class DungeonRepository {
     private final DungeonMapper mapper;
-    private final List<Dungeon> dungeons;
+    private final List<Dungeon> dungeons = new ArrayList<>();
 
     DungeonRepository() {
         mapper = new DungeonMapper();
-        dungeons = mapper.getDungeons();
     }
 
-    public void add(Dungeon dungeon) {
+    private void loadDungeons() {
+        List<DungeonDTO> dtos = mapper.getDungeons();
+        for (DungeonDTO dto : dtos) {
+            dungeons.add(new Dungeon(dto.name(), 2, 2));
+        }
+    }
+
+    public void add(String name, int size) {
         for (Dungeon d : dungeons) {
-            if (Objects.equals(d.getDungeonName(), dungeon.getDungeonName())) {
+            if (Objects.equals(d.getDungeonName(), name)) {
                 throw new IllegalArgumentException("Dungeon name already exists");
             }
         }
-        dungeons.add(dungeon);
+        mapper.addDungeon(new DungeonDTO(name, size));
     }
 
     public Dungeon getDungeon(String name) {
